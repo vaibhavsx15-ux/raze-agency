@@ -6,6 +6,8 @@
   
   --color-brand-red: #c1121f;
   --color-dark-bg: #050505;
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 :root {

@@ -10,8 +10,11 @@ import LoadingScreen from "@/components/LoadingScreen";
 import CustomCursor from "@/components/CustomCursor";
 import GrainOverlay from "@/components/GrainOverlay";
 import Particles from "@/components/Particles";
+import { getPortfolioData } from "@/lib/portfolio";
 
 export default function Home() {
+  const portfolioData = getPortfolioData();
+
   return (
     <main className="relative min-h-screen">
       <LoadingScreen />
@@ -21,7 +24,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Services />
-      <Portfolio />
+      <Portfolio data={portfolioData} />
       <WhyUs />
       <CTA />
       <Contact />
