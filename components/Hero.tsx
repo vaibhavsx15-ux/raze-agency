@@ -1,21 +1,21 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY,
-      });
+      if (glowRef.current) {
+        glowRef.current.style.setProperty("--x", `${e.clientX}px`);
+        glowRef.current.style.setProperty("--y", `${e.clientY}px`);
+      }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
@@ -28,11 +28,13 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-32"
     >
-      {/* Dynamic Background Glow */}
+      {/* Dynamic Background Glow - Optimized with CSS variables */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-1000"
+        ref={glowRef}
+        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-1000 opacity-100"
         style={{
-          background: `radial-gradient(circle 600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(193, 18, 31, 0.08), transparent 80%)`,
+          background: `radial-gradient(circle 600px at var(--x, 50%) var(--y, 50%), rgba(193, 18, 31, 0.08), transparent 80%)`,
+          willChange: "background",
         }}
       />
 
@@ -41,7 +43,7 @@ export default function Hero() {
         className="container mx-auto px-6 relative z-10 flex flex-col items-center justify-center flex-1"
       >
         <div className="relative w-fit translate-y-[-10%] md:translate-y-[-15%]">
-          {/* WE ARE - Tightly positioned above RA */}
+          {/* WE ARE */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -65,13 +67,14 @@ export default function Hero() {
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
               className="flex"
+              style={{ willChange: "transform, opacity" }}
             >
               <span className="text-white">RA</span>
               <span className="text-brand-red">ZE</span>
             </motion.span>
           </motion.h1>
 
-          {/* TAGLINE - Positioned outside below ZE, matching WE ARE style and gap, shifted even more right for asymmetry */}
+          {/* TAGLINE */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}

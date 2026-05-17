@@ -39,6 +39,7 @@ export default function ChatWindow({ messages, onSendMessage, isLoading, onClose
       exit={{ opacity: 0, y: 100, scale: 0.9, filter: "blur(10px)" }}
       transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1] }}
       className="fixed bottom-28 right-8 w-[calc(100vw-4rem)] md:w-[450px] h-[700px] max-h-[calc(100vh-14rem)] bg-[#050505]/95 border border-white/10 rounded-[2.5rem] flex flex-col shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)] z-[100] overflow-hidden backdrop-blur-3xl chatbot-glass"
+      style={{ willChange: "transform, opacity, filter" }}
     >
       {/* Header Area - Fixed height */}
       <div className="flex-shrink-0">

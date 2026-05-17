@@ -3,11 +3,11 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 
-const stats = [
-  { label: "Successful Projects", value: 150, suffix: "+" },
-  { label: "AI Systems Built", value: 45, suffix: "" },
-  { label: "Client Satisfaction", value: 99, suffix: "%" },
-  { label: "Efficiency Gained", value: 80, suffix: "%" },
+const impactCards = [
+  { value: "3X", label: "Faster Workflow", subtext: "Modern AI Workflows" },
+  { value: "24/7", label: "AI Automation", subtext: "Built For Growth" },
+  { value: "Instant", label: "Lead Response", subtext: "Faster Interaction" },
+  { value: "Scalable", label: "AI Systems", subtext: "Business Automation" },
 ];
 
 const reasons = [
@@ -17,38 +17,6 @@ const reasons = [
   { title: "Automation Expertise", icon: "⚙️" },
   { title: "Modern Branding Strategy", icon: "🎯" },
 ];
-
-function Counter({ value, suffix }: { value: number; suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (isInView) {
-      let start = 0;
-      const end = value;
-      const duration = 2000;
-      let startTimestamp: number | null = null;
-
-      const step = (timestamp: number) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        setCount(Math.floor(progress * (end - start) + start));
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        }
-      };
-      window.requestAnimationFrame(step);
-    }
-  }, [isInView, value]);
-
-  return (
-    <span ref={ref}>
-      {count}
-      {suffix}
-    </span>
-  );
-}
 
 export default function WhyUs() {
   return (
@@ -91,26 +59,30 @@ export default function WhyUs() {
           </motion.div>
 
           <div className="grid grid-cols-2 gap-8">
-            {stats.map((stat, index) => (
+            {impactCards.map((card, index) => (
               <motion.div
-                key={stat.label}
+                key={card.label}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="p-8 glass rounded-2xl flex flex-col justify-center items-center text-center group hover:red-glow transition-all duration-500"
+                className="p-8 glass rounded-2xl flex flex-col justify-center items-center text-center group hover:red-glow transition-all duration-500 min-h-[220px]"
               >
-                <div className="text-4xl md:text-6xl font-bold font-space text-white mb-2">
-                  <Counter value={stat.value} suffix={stat.suffix} />
+                <div className="text-3xl md:text-5xl font-bold font-space text-white mb-2 uppercase">
+                  {card.value}
                 </div>
-                <div className="text-[10px] uppercase tracking-widest text-white/40 group-hover:text-white/70 transition-colors">
-                  {stat.label}
+                <div className="text-[12px] font-bold uppercase tracking-widest text-white/70 group-hover:text-white transition-colors mb-3">
+                  {card.label}
+                </div>
+                <div className="text-[9px] uppercase tracking-[0.3em] text-white/20 font-medium group-hover:text-white/40 transition-colors">
+                  {card.subtext}
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
       </div>
+
 
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-red/5 blur-[120px] rounded-full pointer-events-none" />

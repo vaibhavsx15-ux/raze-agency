@@ -40,6 +40,12 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter), sans-serif;
   overflow-x: hidden;
+  cursor: none;
+}
+
+/* Ensure interactive elements also have no native cursor */
+a, button, input, textarea, [role="button"] {
+  cursor: none !important;
 }
 
 h1, h2, h3, h4, h5, h6 {

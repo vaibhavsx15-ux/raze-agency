@@ -18,6 +18,7 @@ export default function MessageBubble({ role, content }: MessageBubbleProps) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.5, ease: [0.19, 1, 0.22, 1] }}
       className={`flex ${isAssistant ? 'justify-start' : 'justify-end'}`}
+      style={{ willChange: "transform, opacity" }}
     >
       <div className={`max-w-[85%] p-5 rounded-3xl text-sm leading-relaxed tracking-wide font-light ${
         isAssistant 

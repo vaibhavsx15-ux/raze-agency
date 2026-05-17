@@ -2,8 +2,10 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
+import AIShowcase from "@/components/AIShowcase";
 import WhyUs from "@/components/WhyUs";
 import CTA from "@/components/CTA";
+import Pricing from "@/components/Pricing";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import LoadingScreen from "@/components/LoadingScreen";
@@ -26,8 +28,10 @@ export default function Home() {
       <Hero />
       <Services />
       <Portfolio data={portfolioData} />
+      <AIShowcase />
       <WhyUs />
       <CTA />
+      <Pricing />
       <Contact />
       <Footer />
       <Chatbot />

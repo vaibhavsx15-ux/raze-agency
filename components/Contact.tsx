@@ -1,10 +1,58 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Send, Mail } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Send, Mail, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { FaInstagram, FaXTwitter, FaLinkedinIn } from "react-icons/fa6";
+import { useState } from "react";
 
 export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    business: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === "loading") return;
+
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setStatus("success");
+        setFormData({ name: "", business: "", email: "", phone: "", message: "" });
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        throw new Error(data.message || "Something went wrong.");
+      }
+    } catch (err: any) {
+      console.error("Submission error:", err);
+      setStatus("error");
+      setErrorMessage(err.message || "Failed to synchronize inquiry.");
+      setTimeout(() => setStatus("idle"), 5000);
+    }
+  };
+
   return (
     <section id="contact" className="py-32 relative overflow-hidden bg-black">
       <div className="container mx-auto px-6">
@@ -58,22 +106,31 @@ export default function Contact() {
             transition={{ duration: 0.8 }}
             className="p-8 md:p-12 glass rounded-3xl relative overflow-hidden"
           >
-            <form className="space-y-6 relative z-10">
+            <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest text-white/50 ml-1">Name</label>
                   <input
                     type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
                     placeholder="John Doe"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20"
+                    disabled={status === "loading" || status === "success"}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20 disabled:opacity-50"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest text-white/50 ml-1">Business Name</label>
                   <input
                     type="text"
+                    name="business"
+                    value={formData.business}
+                    onChange={handleChange}
                     placeholder="Elite Co."
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20"
+                    disabled={status === "loading" || status === "success"}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20 disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -83,16 +140,25 @@ export default function Contact() {
                   <label className="text-[10px] uppercase tracking-widest text-white/50 ml-1">Email</label>
                   <input
                     type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
                     placeholder="john@example.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20"
+                    disabled={status === "loading" || status === "success"}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20 disabled:opacity-50"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-[10px] uppercase tracking-widest text-white/50 ml-1">Phone</label>
                   <input
                     type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
                     placeholder="+1 234 567 890"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20"
+                    disabled={status === "loading" || status === "success"}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20 disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -100,16 +166,73 @@ export default function Contact() {
               <div className="space-y-2">
                 <label className="text-[10px] uppercase tracking-widest text-white/50 ml-1">Message</label>
                 <textarea
+                  name="message"
+                  required
                   rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
                   placeholder="How can we help you?"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20 resize-none"
+                  disabled={status === "loading" || status === "success"}
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-brand-red focus:bg-white/10 transition-all duration-300 placeholder:text-white/20 resize-none disabled:opacity-50"
                 />
               </div>
 
-              <button className="w-full py-5 bg-white text-black font-bold uppercase tracking-[0.2em] text-sm hover:bg-brand-red hover:text-white transition-all duration-300 flex items-center justify-center gap-3 group">
-                Send Inquiry
-                <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+              <button 
+                type="submit"
+                disabled={status === "loading" || status === "success"}
+                className={`w-full py-5 font-bold uppercase tracking-[0.2em] text-sm transition-all duration-500 flex items-center justify-center gap-3 group relative overflow-hidden ${
+                  status === "success" 
+                    ? "bg-green-600 text-white" 
+                    : status === "error"
+                    ? "bg-brand-red text-white"
+                    : "bg-white text-black hover:bg-brand-red hover:text-white"
+                }`}
+              >
+                {status === "loading" ? (
+                  <>
+                    Synchronizing...
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  </>
+                ) : status === "success" ? (
+                  <>
+                    Inquiry Sent
+                    <CheckCircle2 className="w-4 h-4" />
+                  </>
+                ) : status === "error" ? (
+                  <>
+                    Try Again
+                    <AlertCircle className="w-4 h-4" />
+                  </>
+                ) : (
+                  <>
+                    Send Inquiry
+                    <Send className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </>
+                )}
               </button>
+
+              <AnimatePresence>
+                {status === "success" && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="text-[10px] uppercase tracking-[0.2em] text-green-500 text-center font-bold"
+                  >
+                    Signal received. Our strategy team will contact you shortly.
+                  </motion.p>
+                )}
+                {status === "error" && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="text-[10px] uppercase tracking-[0.2em] text-brand-red text-center font-bold"
+                  >
+                    {errorMessage}
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </form>
 
             {/* Background Glow */}

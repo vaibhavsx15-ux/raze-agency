@@ -36,6 +36,7 @@ export default function LoadingScreen() {
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               className="h-[1px] bg-brand-red mb-8 relative"
+              style={{ willChange: "width" }}
             >
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-brand-red rounded-full blur-[4px]" />
             </motion.div>

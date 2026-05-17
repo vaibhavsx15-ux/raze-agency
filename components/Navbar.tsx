@@ -8,6 +8,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "#services" },
   { name: "Portfolio", href: "#portfolio" },
+  { name: "Pricing", href: "#pricing" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -46,12 +47,6 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
-          <Link
-            href="#contact"
-            className="px-6 py-2 bg-white text-black text-xs uppercase tracking-widest font-bold hover:bg-brand-red hover:text-white transition-all duration-300"
-          >
-            Get Started
-          </Link>
         </div>
 
         {/* Mobile menu button could go here */}

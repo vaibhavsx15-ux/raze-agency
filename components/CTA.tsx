@@ -20,19 +20,10 @@ export default function CTA() {
             Ready To <span className="text-gradient">Scale</span> <br /> With AI?
           </h2>
           
-          <p className="text-white/60 text-lg md:text-xl max-w-2xl mb-12 relative z-10 font-space uppercase tracking-widest">
+          <p className="text-white/60 text-lg md:text-xl max-w-2xl relative z-10 font-space uppercase tracking-widest">
             We build automation systems and premium media
             experiences for modern businesses.
           </p>
-
-          <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
-            <button className="px-12 py-5 bg-white text-black font-bold uppercase tracking-[0.2em] text-sm hover:bg-brand-red hover:text-white transition-all duration-300">
-              Start Project
-            </button>
-            <button className="px-12 py-5 border border-white/20 text-white font-bold uppercase tracking-[0.2em] text-sm hover:bg-white hover:text-black transition-all duration-300">
-              Book Discovery Call
-            </button>
-          </div>
 
           {/* Animated Glow in background */}
           <motion.div
