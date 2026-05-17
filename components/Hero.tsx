@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-32"
     >
       {/* Dynamic Background Glow */}
       <div
@@ -38,56 +38,51 @@ export default function Hero() {
 
       <motion.div
         style={{ y: y1, opacity }}
-        className="container mx-auto px-6 relative z-10 text-center"
+        className="container mx-auto px-6 relative z-10 flex flex-col items-center justify-center flex-1"
       >
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-xs md:text-sm uppercase tracking-[0.5em] text-white/50 mb-4"
-        >
-          WE ARE
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          className="text-[15vw] md:text-[12vw] font-bold leading-none tracking-tighter font-space mb-4 overflow-hidden"
-        >
-          <motion.span
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-            className="block text-gradient"
+        <div className="relative w-fit translate-y-[-10%] md:translate-y-[-15%]">
+          {/* WE ARE - Tightly positioned above RA */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="absolute -top-3 md:-top-5 left-0"
           >
-            RAZE
-          </motion.span>
-        </motion.h1>
+            <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-white/40">
+              WE ARE
+            </p>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="text-sm md:text-lg uppercase tracking-[0.3em] text-white/80 font-space mb-12"
-        >
-          AI AUTONOMOUS AGENCY
-        </motion.p>
+          {/* RAZE - Massive Title */}
+          <motion.h1
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1 }}
+            className="text-[20vw] md:text-[22vw] font-bold leading-[0.9] tracking-tighter font-space overflow-visible flex items-center"
+          >
+            <motion.span
+              initial={{ y: "15%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+              className="flex"
+            >
+              <span className="text-white">RA</span>
+              <span className="text-brand-red">ZE</span>
+            </motion.span>
+          </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="flex flex-col md:flex-row items-center justify-center gap-6"
-        >
-          <button className="px-10 py-4 bg-white text-black font-bold uppercase tracking-widest text-xs hover:bg-brand-red hover:text-white transition-all duration-300 relative group overflow-hidden">
-            <span className="relative z-10">Book a Call</span>
-            <div className="absolute inset-0 bg-brand-red translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-          </button>
-          <button className="px-10 py-4 border border-white/20 text-white font-bold uppercase tracking-widest text-xs hover:bg-white hover:text-black transition-all duration-300">
-            View Portfolio
-          </button>
-        </motion.div>
+          {/* TAGLINE - Positioned outside below ZE, matching WE ARE style and gap, shifted even more right for asymmetry */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="absolute -bottom-3 md:-bottom-5 -right-6 md:-right-12"
+          >
+            <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-white/40 font-space whitespace-nowrap">
+              AI AUTONOMOUS AGENCY
+            </p>
+          </motion.div>
+        </div>
       </motion.div>
 
       {/* Scroll Indicator */}

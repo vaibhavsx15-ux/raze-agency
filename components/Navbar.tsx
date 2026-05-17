@@ -32,8 +32,8 @@ export default function Navbar() {
       }`}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-bold tracking-tighter font-space">
-          RAZE<span className="text-brand-red">.</span>
+        <Link href="/" className="text-2xl font-bold tracking-tighter font-space uppercase">
+          RA<span className="text-brand-red">ZE</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-10">

@@ -61,7 +61,7 @@ export default function WhyUs() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-sm uppercase tracking-[0.5em] text-brand-red mb-4">Why RAZE</h2>
+            <h2 className="text-sm uppercase tracking-[0.5em] text-white/50 mb-4">Why RA<span className="text-brand-red">ZE</span></h2>
             <h3 className="text-4xl md:text-6xl font-bold font-space mb-8 uppercase leading-tight">
               We Build The <span className="text-white/30">Future</span> Of Digital Automation.
             </h3>

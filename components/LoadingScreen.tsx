@@ -44,9 +44,9 @@ export default function LoadingScreen() {
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-2xl font-bold tracking-[0.5em] font-space"
+                className="text-2xl font-bold tracking-[0.5em] font-space uppercase"
               >
-                RAZE
+                RA<span className="text-brand-red">ZE</span>
               </motion.h1>
               <span className="text-xs font-space text-white/30 tabular-nums">
                 {Math.round(progress)}%
