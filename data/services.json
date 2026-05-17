@@ -1,0 +1,12 @@
+{
+  "services": [
+    {
+      "name": "UGC Creation",
+      "description": "Authentic content for social platforms."
+    },
+    {
+      "name": "Cinematic Production",
+      "description": "High-end brand videos."
+    }
+  ]
+}

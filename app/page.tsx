@@ -10,6 +10,7 @@ import LoadingScreen from "@/components/LoadingScreen";
 import CustomCursor from "@/components/CustomCursor";
 import GrainOverlay from "@/components/GrainOverlay";
 import Particles from "@/components/Particles";
+import Chatbot from "@/components/chatbot";
 import { getPortfolioData } from "@/lib/portfolio";
 
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
       <CTA />
       <Contact />
       <Footer />
+      <Chatbot />
     </main>
   );
 }
