@@ -20,21 +20,20 @@ export default function Hero() {
   }, []);
 
   const { scrollY } = useScroll();
-  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const y1 = useTransform(scrollY, [0, 500], [0, 100]); // Optimized parallax
+  const opacity = useTransform(scrollY, [0, 200], [1, 0]);
 
   return (
     <section
       ref={containerRef}
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-32"
     >
-      {/* Dynamic Background Glow - Optimized with CSS variables */}
+      {/* Optimized Background Glow */}
       <div
         ref={glowRef}
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-1000 opacity-100"
+        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-1000 opacity-80"
         style={{
-          background: `radial-gradient(circle 600px at var(--x, 50%) var(--y, 50%), rgba(193, 18, 31, 0.08), transparent 80%)`,
-          willChange: "background",
+          background: `radial-gradient(circle 500px at var(--x, 50%) var(--y, 50%), rgba(193, 18, 31, 0.05), transparent 80%)`,
         }}
       />
 
@@ -63,9 +62,9 @@ export default function Hero() {
             className="text-[20vw] md:text-[22vw] font-bold leading-[0.9] tracking-tighter font-space overflow-visible flex items-center"
           >
             <motion.span
-              initial={{ y: "15%", opacity: 0 }}
+              initial={{ y: "10%", opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+              transition={{ duration: 1, ease: [0.19, 1, 0.22, 1], delay: 0.4 }}
               className="flex"
               style={{ willChange: "transform, opacity" }}
             >
@@ -92,16 +91,16 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
+        transition={{ delay: 1.2, duration: 1 }}
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span className="text-[10px] uppercase tracking-widest text-white/30">Scroll</span>
         <div className="w-[1px] h-12 bg-gradient-to-b from-white/30 to-transparent" />
       </motion.div>
 
-      {/* Background Decorative Elements */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-brand-red/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-white/5 rounded-full blur-[120px] pointer-events-none" />
+      {/* Optimized Background Decorative Elements */}
+      <div className="absolute top-1/4 -left-20 w-64 h-64 bg-brand-red/[0.02] rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-20 w-64 h-64 bg-white/[0.02] rounded-full blur-[80px] pointer-events-none" />
     </section>
   );
 }

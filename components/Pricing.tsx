@@ -56,17 +56,17 @@ const pricingPlans = [
 
 const PricingCard = memo(({ plan, index, scrollToContact }: any) => (
   <motion.div
-    initial={{ opacity: 0, y: 30 }}
+    initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-50px" }}
-    transition={{ duration: 0.8, delay: index * 0.1 }}
-    whileHover={{ y: -10 }}
+    viewport={{ once: true, margin: "-20px" }}
+    transition={{ duration: 0.6, delay: index * 0.05 }}
+    whileHover={{ y: -5 }}
     className={`relative p-8 md:p-10 rounded-[2.5rem] flex flex-col h-full transition-all duration-500 ${
       plan.highlight 
-        ? "bg-white/[0.04] border-2 border-brand-red/50 shadow-[0_0_50px_rgba(193,18,31,0.1)] scale-[1.02] lg:scale-105 z-20" 
-        : "bg-white/[0.02] border border-white/10 hover:border-white/20 z-10"
+        ? "bg-white/[0.04] border-2 border-brand-red/30 shadow-xl scale-[1.01] lg:scale-[1.03] z-20" 
+        : "bg-white/[0.02] border border-white/5 hover:border-white/10 z-10"
     } backdrop-blur-xl group`}
-    style={{ willChange: "transform, box-shadow" }}
+    style={{ willChange: "transform" }}
   >
     {plan.highlight && (
       <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-brand-red text-white text-[10px] uppercase font-bold tracking-[0.3em] px-6 py-2 rounded-full shadow-lg">
@@ -103,7 +103,7 @@ const PricingCard = memo(({ plan, index, scrollToContact }: any) => (
       onClick={scrollToContact}
       className={`w-full py-5 rounded-xl font-bold uppercase tracking-[0.2em] text-xs transition-all duration-500 ${
         plan.highlight 
-          ? "bg-brand-red text-white hover:bg-white hover:text-black shadow-lg shadow-brand-red/20" 
+          ? "bg-brand-red text-white hover:bg-white hover:text-black shadow-lg" 
           : "bg-white/5 text-white border border-white/10 hover:bg-white hover:text-black"
       }`}
     >
@@ -156,7 +156,7 @@ export default function Pricing() {
         </div>
       </div>
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-red/[0.01] blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-brand-red/[0.005] blur-[120px] rounded-full pointer-events-none" />
     </section>
   );
 }

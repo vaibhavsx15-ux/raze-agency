@@ -12,13 +12,13 @@ export default function Particles() {
 
   const particles = useMemo(() => {
     if (!mounted) return [];
-    return Array.from({ length: 25 }).map((_, i) => ({
+    // Aggressively reduced count for performance
+    return Array.from({ length: 15 }).map((_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
-      size: Math.random() * 2 + 1,
-      duration: Math.random() * 15 + 15,
-      drift: Math.random() * 40 - 20,
+      size: Math.random() * 1.5 + 1,
+      duration: Math.random() * 20 + 20,
     }));
   }, [mounted]);
 
@@ -29,18 +29,17 @@ export default function Particles() {
       {particles.map((p) => (
         <motion.div
           key={p.id}
-          className="absolute bg-white/10 rounded-full"
+          className="absolute bg-white/5 rounded-full"
           style={{
             left: `${p.x}%`,
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
-            willChange: "transform, opacity",
+            willChange: "transform",
           }}
           animate={{
-            y: [0, -120, 0],
-            x: [0, p.drift, 0],
-            opacity: [0, 0.4, 0],
+            y: [0, -60, 0],
+            opacity: [0, 0.3, 0],
           }}
           transition={{
             duration: p.duration,

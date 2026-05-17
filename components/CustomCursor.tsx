@@ -79,29 +79,24 @@ export default function CustomCursor() {
 
       {/* Luxury Outer Ring */}
       <motion.div
-        className="fixed top-0 left-0 w-8 h-8 border border-white/40 rounded-full pointer-events-none z-[9999]"
+        className="fixed top-0 left-0 w-8 h-8 border border-white/20 rounded-full pointer-events-none z-[9999]"
         style={{
           x: smoothX,
           y: smoothY,
           translateX: "-50%",
           translateY: "-50%",
-          willChange: "transform, width, height, border-color",
+          willChange: "transform",
         }}
         animate={{
-          scale: isHovered ? 2 : isClicking ? 0.8 : 1,
-          borderWidth: isHovered ? "1px" : "1px",
-          borderColor: isHovered ? "rgba(255, 255, 255, 0.8)" : "rgba(255, 255, 255, 0.3)",
-          backgroundColor: isHovered ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0)",
+          scale: isHovered ? 1.8 : isClicking ? 0.9 : 1,
+          borderColor: isHovered ? "rgba(255, 255, 255, 0.6)" : "rgba(255, 255, 255, 0.2)",
+          backgroundColor: isHovered ? "rgba(255, 255, 255, 0.03)" : "rgba(255, 255, 255, 0)",
         }}
-        transition={{ duration: 0.4, ease: [0.19, 1, 0.22, 1] }}
+        transition={{ duration: 0.3, ease: [0.19, 1, 0.22, 1] }}
       >
-        {/* Subtle Inner Pulse when hovered */}
+        {/* Simplified Hover Glow */}
         {isHovered && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="absolute inset-0 rounded-full bg-brand-red/10 blur-[8px]"
-          />
+          <div className="absolute inset-0 rounded-full bg-brand-red/[0.05] blur-[4px]" />
         )}
       </motion.div>
     </>
